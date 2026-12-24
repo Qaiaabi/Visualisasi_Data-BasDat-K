@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d18">
+    <title>CICIDS2017 | Network Security Analytics</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon"><i data-lucide="shield-check"></i></div>
+                <div>
+                    <h1>CICIDS<span>2017</span></h1>
+                    <p>NETWORK INTELLIGENCE</p>
+                </div>
+            </div>
+
+            <div class="nav-label">WORKSPACE</div>
+            <nav class="navigation">
+                <a class="nav-link active" href="#overview">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Overview</span>
+                </a>
+                <a class="nav-link" href="#analytics">
+                    <i data-lucide="chart-no-axes-combined"></i>
+                    <span>Traffic Analytics</span>
+                </a>
+                <a class="nav-link" href="#distribution">
+                    <i data-lucide="chart-pie"></i>
+                    <span>Attack Distribution</span>
+                </a>
+                <a class="nav-link" href="#sources">
+                    <i data-lucide="network"></i>
+                    <span>Data Sources</span>
+                </a>
+                <a class="nav-link" href="#explorer">
+                    <i data-lucide="database"></i>
+                    <span>Data Explorer</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="system-card">
+                    <div class="system-heading">
+                        <span class="status-dot"></span>
+                        SYSTEM STATUS
+                    </div>
+                    <strong id="sidebar-status">Connecting...</strong>
+                    <small>FastAPI · Supabase</small>
+                </div>
+                <div class="sidebar-footer">
+                    <span>DATASET VERSION</span>
+                    <strong>CICIDS2017 v1.0</strong>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content" id="overview">
+            <header class="topbar">
+                <div>
+                    <div class="eyebrow">SECURITY OPERATIONS CENTER</div>
+                    <h2>Network Overview</h2>
+                    <p class="page-subtitle">Monitor and analyze network traffic activity.</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <div class="connection-status">
+                        <span class="status-dot" id="api-dot"></span>
+                        <span id="api-status">Connecting API</span>
+                    </div>
+                    <button class="refresh-button" id="refresh-button">
+                        <i data-lucide="refresh-cw"></i>
+                        <span>Refresh</span>
+                    </button>
+                </div>
+            </header>
+
+            <section class="section-heading">
+                <div>
+                    <span class="section-kicker">OVERVIEW</span>
+                    <h3>Traffic Summary</h3>
+                </div>
+                <span class="live-badge"><span class="status-dot"></span> DATABASE CONNECTED</span>
+            </section>
+
+            <section class="stats-grid">
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Traffic</span>
+                        <div class="stat-icon cyan"><i data-lucide="activity"></i></div>
+                    </div>
+                    <strong class="stat-value" id="total-traffic">—</strong>
+                    <span class="stat-caption">Total recorded network flows</span>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Benign Traffic</span>
+                        <div class="stat-icon green"><i data-lucide="shield-check"></i></div>
+                    </div>
+                    <strong class="stat-value" id="benign-traffic">—</strong>
+                    <span class="stat-caption">Normal network activity</span>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Attack Traffic</span>
+                        <div class="stat-icon red"><i data-lucide="shield-alert"></i></div>
+                    </div>
+                    <strong class="stat-value" id="attack-traffic">—</strong>
+                    <span class="stat-caption">Identified attack records</span>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Traffic Labels</span>
+                        <div class="stat-icon purple"><i data-lucide="tags"></i></div>
+                    </div>
+                    <strong class="stat-value" id="total-labels">—</strong>
+                    <span class="stat-caption">Distinct traffic categories</span>
+                </article>
+            </section>
+
+            <section class="charts-grid" id="analytics">
+                <article class="panel distribution-panel" id="distribution">
+                    <div class="panel-header">
+                        <div>
+                            <span class="section-kicker">TRAFFIC CLASSIFICATION</span>
+                            <h3>Benign vs Attack</h3>
+                        </div>
+                        <span class="panel-tag">CLASSIFICATION</span>
+                    </div>
+                    <div class="donut-container">
+                        <div class="donut-wrap">
+                            <canvas id="trafficDonut"></canvas>
+                            <div class="donut-center">
+                                <strong id="donut-total">—</strong>
+                                <span>TOTAL FLOWS</span>
+                            </div>
+                        </div>
+                        <div class="chart-legend" id="traffic-legend"></div>
+                    </div>
+                </article>
+
+                <article class="panel labels-panel">
+                    <div class="panel-header">
+                        <div>
+                            <span class="section-kicker">THREAT CLASSIFICATION</span>
+                            <h3>Attack Distribution</h3>
+                        </div>
+                        <span class="panel-tag">15 LABELS</span>
+                    </div>
+                    <div class="chart-area">
+                        <canvas id="labelsChart"></canvas>
+                    </div>
+                </article>
+            </section>
+
+            <section class="panel sources-panel" id="sources">
+                <div class="panel-header">
+                    <div>
+                        <span class="section-kicker">DATASET BREAKDOWN</span>
+                        <h3>Traffic by Source File</h3>
+                    </div>
+                    <span class="panel-tag">8 SOURCE FILES</span>
+                </div>
+                <div class="source-chart-area">
+                    <canvas id="sourcesChart"></canvas>
+                </div>
+            </section>
+
+            <section class="panel explorer-placeholder" id="explorer">
+                <div class="panel-header">
+                    <div>
+                        <span class="section-kicker">DATA MANAGEMENT</span>
+                        <h3>Data Explorer</h3>
+                    </div>
+                    <span class="panel-tag">COMING NEXT</span>
+                </div>
+                <p>Interactive traffic table, label filters, pagination, and feature inspection will be added in the next development stage.</p>
+            </section>
+
+            <footer class="page-footer">
+                <span>CICIDS2017 NETWORK SECURITY ANALYTICS</span>
+                <span>POWERED BY FASTAPI & SUPABASE</span>
+            </footer>
+        </main>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="js/api.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        if (window.lucide) lucide.createIcons();
+    </script>
+</body>
+</html>
